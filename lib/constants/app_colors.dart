@@ -17,6 +17,7 @@ class AppColors {
 
   static const Color backgroundLight = white;
   static const Color backgroundDark = black;
+  static const Color backgroundGray = Color.fromARGB(255, 237, 237, 237);
 
   static const Color textPrimaryLight = black;
   static const Color textPrimaryDark = white;

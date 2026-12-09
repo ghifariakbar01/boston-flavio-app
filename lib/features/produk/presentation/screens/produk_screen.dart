@@ -16,40 +16,38 @@ class _ProdukScreenState extends ConsumerState<ProdukScreen> {
   Widget build(BuildContext context) {
     final products = ref.watch(produk);
 
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: CustomScrollView(
-          slivers: [
-            SliverAppBar(
-              leading: Text("For you", style: AppTypography.body1Semibold),
+    return Padding(
+      padding: const EdgeInsets.all(12.0),
+      child: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            leading: Text("For you", style: AppTypography.body1Semibold),
+          ),
+          products.when(
+            data: (e) => SliverGrid(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 8,
+                mainAxisSpacing: 8,
+                childAspectRatio: 1 / 2,
+              ),
+              delegate: SliverChildBuilderDelegate((context, index) {
+                final product = e[index];
+                return ProdukItem(product); // Widget kartu produkmu
+              }, childCount: e.length),
             ),
-            products.when(
-              data: (e) => SliverGrid(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                  childAspectRatio: 1 / 2,
-                ),
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final product = e[index];
-                  return ProdukItem(product); // Widget kartu produkmu
-                }, childCount: e.length),
-              ),
-              // todo change to grey bits
-              loading: () => SliverToBoxAdapter(
-                child: Text('Loading...', style: AppTypography.caption1Regular),
-              ),
-              error: (e, _) => SliverToBoxAdapter(
-                child: Text(
-                  'Something went wrong: $e',
-                  style: AppTypography.caption1Regular,
-                ),
+            // todo change to grey bits
+            loading: () => SliverToBoxAdapter(
+              child: Text('Loading...', style: AppTypography.caption1Regular),
+            ),
+            error: (e, _) => SliverToBoxAdapter(
+              child: Text(
+                'Something went wrong: $e',
+                style: AppTypography.caption1Regular,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

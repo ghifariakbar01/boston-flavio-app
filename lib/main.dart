@@ -1,4 +1,5 @@
-import 'package:boston_flavio_app/features/produk/presentation/screens/produk_screen.dart';
+import 'package:boston_flavio_app/constants/app_colors.dart';
+import 'package:boston_flavio_app/features/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -16,8 +17,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
         appBarTheme: AppBarTheme(backgroundColor: Colors.white),
+        primaryColor: AppColors.primary,
       ),
-      home: ProdukScreen(),
+      home: HomeScreen(),
     );
   }
 }

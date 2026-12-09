@@ -1,3 +1,5 @@
+import 'package:boston_flavio_app/features/cart/data/cart_remote_datasource.dart';
+import 'package:boston_flavio_app/features/cart/data/cart_repository_impl.dart';
 import 'package:boston_flavio_app/features/produk/data/produk_remote_datasource.dart';
 import 'package:boston_flavio_app/features/produk/data/produk_repository_impl.dart';
 
@@ -16,4 +18,14 @@ final produkRemoteDataSource = Provider<ProdukRemoteDatasource>((ref) {
 final produkRepositoryImpl = Provider<ProdukRepositoryImpl>((ref) {
   final remoteDataSource = ref.watch(produkRemoteDataSource);
   return ProdukRepositoryImpl(remoteDataSource);
+});
+
+final cartRemoteDataSource = Provider<CartRemoteDatasource>((ref) {
+  final dio = ref.watch(dioProvider);
+  return CartRemoteDatasource(dio);
+});
+
+final cartRepositoryImpl = Provider<CartRepositoryImpl>((ref) {
+  final remoteDataSource = ref.watch(cartRemoteDataSource);
+  return CartRepositoryImpl(remoteDataSource);
 });
