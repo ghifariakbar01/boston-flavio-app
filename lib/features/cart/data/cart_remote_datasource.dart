@@ -14,7 +14,7 @@ class CartRemoteDatasource {
       }
       throw Exception();
     } catch (err) {
-      print('err $err');
+      // print('err $err');
       rethrow;
     }
   }

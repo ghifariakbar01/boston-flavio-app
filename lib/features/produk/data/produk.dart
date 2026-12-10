@@ -42,18 +42,18 @@ class Produk {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    data['product_title'] = this.productTitle;
-    data['product_description'] = this.productDescription;
-    data['review_avg'] = this.reviewAvg;
-    data['review_count'] = this.reviewCount;
-    data['product_price'] = this.productPrice;
-    data['product_varian'] = this.productVarian;
-    data['product_sizes'] = this.productSizes;
-    data['product_picts'] = this.productPicts;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    data['product_title'] = productTitle;
+    data['product_description'] = productDescription;
+    data['review_avg'] = reviewAvg;
+    data['review_count'] = reviewCount;
+    data['product_price'] = productPrice;
+    data['product_varian'] = productVarian;
+    data['product_sizes'] = productSizes;
+    data['product_picts'] = productPicts;
     return data;
   }
 }

@@ -3,6 +3,8 @@ import 'package:boston_flavio_app/constants/app_typography.dart';
 import 'package:boston_flavio_app/extension/number_ext.dart';
 import 'package:boston_flavio_app/features/cart/presentation/notifier/cart_provider.dart';
 import 'package:boston_flavio_app/features/cart/presentation/widgets/cart_item.dart';
+import 'package:boston_flavio_app/features/order/domain/order_dto.dart';
+import 'package:boston_flavio_app/features/order/presentation/screens/order_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -55,13 +57,39 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                     horizontal: 12.0,
                     vertical: 8.0,
                   ),
-                  child: InkWell(
-                    onTap: () {},
-                    borderRadius: BorderRadius.circular(20),
-                    child: Text(
-                      "Checkout",
-                      style: AppTypography.caption1Regular.copyWith(
-                        color: Colors.white,
+                  child: carts.maybeWhen(
+                    data: (data) => InkWell(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OrderScreen(),
+                            settings: RouteSettings(
+                              arguments: OrderDto(
+                                amount: data.totalPrice!.toDouble(),
+                                paymentStatus: 'pending',
+                                paymentMethod: 'transfer_bca_va',
+                              ).toJson(),
+                            ),
+                          ),
+                        );
+                      },
+                      borderRadius: BorderRadius.circular(20),
+                      child: Text(
+                        "Checkout",
+                        style: AppTypography.caption1Regular.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    orElse: () => InkWell(
+                      onTap: () {},
+                      borderRadius: BorderRadius.circular(20),
+                      child: Text(
+                        "........",
+                        style: AppTypography.caption1Regular.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
