@@ -1,9 +1,8 @@
 import 'package:boston_flavio_app/constants/app_colors.dart';
 import 'package:boston_flavio_app/constants/app_typography.dart';
-import 'package:boston_flavio_app/di/app_di.dart';
 import 'package:boston_flavio_app/extension/number_ext.dart';
 import 'package:boston_flavio_app/features/cart/data/cart.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:boston_flavio_app/widgets/bearer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -22,7 +21,6 @@ class CartItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final baseUrl = ref.watch(dioProvider).options.baseUrl;
     return Ink(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -37,16 +35,10 @@ class CartItem extends ConsumerWidget {
           children: [
             SizedBox(
               height: 75,
-              child: CachedNetworkImage(
-                imageUrl: "$baseUrl/storage/${item.pict}",
+              child: BearerImage(
+                path: item.pict ?? "",
                 fit: BoxFit.cover,
-                memCacheHeight: 300,
-                errorWidget: (context, url, error) {
-                  return Text(
-                    'error $error',
-                    style: AppTypography.caption1Regular,
-                  );
-                },
+                memCacheHeight: 75,
               ),
             ),
             Column(

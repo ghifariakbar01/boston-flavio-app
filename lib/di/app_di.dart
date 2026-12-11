@@ -1,3 +1,6 @@
+import 'package:boston_flavio_app/di/app_dio_interceptor.dart';
+import 'package:boston_flavio_app/features/auth/data/auth_remote_datasource.dart';
+import 'package:boston_flavio_app/features/auth/data/auth_repository_impl.dart';
 import 'package:boston_flavio_app/features/cart/data/cart_remote_datasource.dart';
 import 'package:boston_flavio_app/features/cart/data/cart_repository_impl.dart';
 import 'package:boston_flavio_app/features/order/data/order_remote_datasource.dart';
@@ -7,10 +10,30 @@ import 'package:boston_flavio_app/features/produk/data/produk_repository_impl.da
 
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-final dioProvider = Provider<Dio>(
-  (ref) => Dio(BaseOptions(baseUrl: 'http://10.0.2.2:8000')),
+// overridden in main.dart
+final sharedPrefsProvider = Provider<SharedPreferences>(
+  (ref) => throw UnimplementedError(),
 );
+
+final dioProvider = Provider<Dio>((ref) {
+  final prefs = ref.watch(sharedPrefsProvider);
+  return Dio(BaseOptions(baseUrl: 'http://10.0.2.2:8000/api'))
+    ..interceptors.add(AppDioInterceptor(prefs));
+});
+
+final authRemoteDataSource = Provider<AuthRemoteDatasource>((ref) {
+  final dio = ref.watch(dioProvider);
+  return AuthRemoteDatasource(dio);
+});
+
+final authRepositoryImpl = Provider<AuthRepositoryImpl>((ref) {
+  return AuthRepositoryImpl(
+    ref.watch(authRemoteDataSource),
+    ref.watch(sharedPrefsProvider),
+  );
+});
 
 final produkRemoteDataSource = Provider<ProdukRemoteDatasource>((ref) {
   final dio = ref.watch(dioProvider);

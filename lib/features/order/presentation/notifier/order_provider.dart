@@ -17,20 +17,27 @@ class OrderNotifier extends AsyncNotifier<Order?> {
   Future<void> startOrder(OrderDto dto) async {
     state = const AsyncLoading();
 
-    await ref.watch(orderRepositoryImpl).order(dto);
-
-    state = await AsyncValue.guard(() async {
-      return ref.read(orderRepositoryImpl).ongoing();
-    });
+    if (await ref.watch(orderRepositoryImpl).order(dto)) {
+      state = await AsyncValue.guard(() async {
+        return ref.read(orderRepositoryImpl).ongoing();
+      });
+    } else {
+      state = AsyncValue.error(
+        Exception('Payment could not'),
+        StackTrace.current,
+      );
+    }
   }
 
   Future<void> completeOrder(String transactionId) async {
     state = const AsyncLoading();
 
-    await ref.watch(orderRepositoryImpl).completeOrder(transactionId);
-
-    state = await AsyncValue.guard(() async {
-      return ref.read(orderRepositoryImpl).ongoing();
-    });
+    if (await ref.watch(orderRepositoryImpl).completeOrder(transactionId)) {
+      state = await AsyncValue.guard(() async {
+        return ref.read(orderRepositoryImpl).ongoing();
+      });
+    } else {
+      state = AsyncValue.error(Exception('Payment failed'), StackTrace.current);
+    }
   }
 }
